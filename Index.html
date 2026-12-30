@@ -1,0 +1,74 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ภารกิจพิชิตเซลล์</title>
+<meta name="claude:search" content="เกมตอบคำถามวิทยาศาสตร์เรื่องเซลล์ หน่วยของสิ่งมีชีวิต 15 ข้อ จับเวลา มีคะแนนและเฉลยละเอียดหลังจบ สำหรับนักเรียนมัธยมต้น">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f6f1;--card:#fff;--ink:#12343b;--soft:#4d6b70;--leaf:#0b7a5c;--dye:#b4236e;--line:#b9ded2;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d2227;--card:#16333a;--ink:#e9f7f3;--soft:#a5c5c2;--leaf:#3fcf9f;--dye:#ff7ab8;--line:#2d555b;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.55 Mitr,sans-serif}
+main{max-width:620px;margin:auto;padding:18px}
+h1,h2,h3{font-weight:500;line-height:1.3}
+.c{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin:12px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;text-align:left;margin:5px 0;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--dye)}
+.go{background:var(--leaf);border-color:var(--leaf);color:var(--bg);text-align:center;font-weight:500}
+.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--leaf)}
+.low i{background:var(--dye)}
+.row{display:flex;justify-content:space-between;margin:6px 0}
+.pre{white-space:pre-line}
+.big{font-size:64px;font-weight:500;color:var(--dye);margin:0;text-align:center}
+.mid{text-align:center}
+.lens{width:150px;height:150px;border-radius:50%;border:10px solid var(--ink);margin:10px auto;display:grid;place-items:center;font-size:70px;background:radial-gradient(var(--card),var(--line))}
+.ok{color:var(--leaf)}.no{color:var(--dye)}
+svg{display:block;margin:8px auto;max-width:100%;color:var(--ink)}
+.f{position:fixed;top:-20px;font-size:22px;animation:fall 3s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.f{display:none}}
+</style></head><body><main id="app"></main>
+<script>
+const S='ก และ ข|ค และ ง|ก และ ค|ข และ ง';
+const info='ก. เยื่อหุ้มเซลล์ช่วยควบคุมการผ่านเข้าออกเซลล์ของสาร\nข. คลอโรฟิลล์ในคลอโรพลาสต์จับพลังงานแสงเพื่อสังเคราะห์แสง\nค. นิวเคลียสทำหน้าที่ควบคุมการทำงานของเซลล์\nง. ผนังเซลล์ทำหน้าที่สร้างความแข็งแรงให้กับเซลล์\n\n';
+const fig=`<svg width="200" height="170" viewBox="0 0 200 170" fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="5" width="90" height="160" rx="5" stroke-width="4"/><rect x="27" y="12" width="76" height="146" rx="5"/><path d="M45 28H88Q75 80 88 115Q60 120 72 145H45Z"/><circle cx="87" cy="137" r="12" fill="currentColor"/><path d="M110 18H165M103 55H165M65 95H165M90 137H165"/><g fill="currentColor" stroke="none" font-size="17"><text x="172" y="24">A</text><text x="172" y="61">B</text><text x="172" y="101">C</text><text x="172" y="143">D</text></g></svg>`;
+// [คำถาม, ตัวเลือก, คำตอบ, เฉลย, รูป]
+const Q=[
+['อุปกรณ์ใดควรใช้ศึกษาสิ่งที่เล็กจนมองไม่เห็นด้วยตาเปล่า','กล้องส่องทางไกล|กล้องจุลทรรศน์|กล้องโทรทรรศน์|แว่นขยาย',2,'กล้องจุลทรรศน์ใช้ดูสิ่งที่เล็กมาก ส่วนแว่นขยายใช้กับสิ่งเล็กที่ยังพอมองเห็น กล้องโทรทรรศน์ใช้ดูวัตถุบนท้องฟ้า และกล้องส่องทางไกลใช้ดูวัตถุที่อยู่ไกล'],
+[info+'ข้อใดทำหน้าที่คล้ายกับยามรักษาการณ์','ก และ ข|ค และ ง|ก และ ค|เฉพาะข้อ ก',4,'เฉพาะ ก: เยื่อหุ้มเซลล์คัดกรองสารเข้าออก เหมือนยามเฝ้าประตูหมู่บ้าน'],
+[info+'ข้อมูลใดพบได้ทั้งเซลล์พืชและเซลล์สัตว์',S,3,'ก และ ค: ทั้งสองเซลล์มีเยื่อหุ้มเซลล์และนิวเคลียส ส่วนคลอโรพลาสต์และผนังเซลล์พบในเซลล์พืช ไม่พบในเซลล์สัตว์'],
+['ข้อใดกล่าว “ไม่ถูกต้อง” เกี่ยวกับเซลล์พืช','เซลล์ปากใบของพืชมีรูปร่างคล้ายเมล็ดถั่ว|เซลล์ของพืชทุกชนิดจะมีคลอโรพลาสต์|เซลล์ของพืชทุกชนิดจะมีนิวเคลียส|ท่อลำเลียงน้ำและแร่ธาตุประกอบด้วยเซลล์ที่เปลี่ยนไปทำหน้าที่พิเศษ',[2,3],'ถูกได้ 2 ตัวเลือก คือ 2 และ 3 (เลือกข้อใดก็ได้คะแนน)\nตัวเลือก 2: เซลล์พืชบางชนิดไม่มีคลอโรพลาสต์ เช่น เอพิเดอร์มิสของใบ (ยกเว้นเซลล์คุมที่มี)\nตัวเลือก 3: เซลล์ซีฟทิวบ์ในโฟลเอ็มไม่มีนิวเคลียสเมื่อเจริญเต็มที่'],
+['จากรูป ส่วนใดเปรียบเสมือนศูนย์สั่งการของระบบบริหารงาน','A|B|C|D',4,'D คือนิวเคลียส ควบคุมการทำงานของเซลล์\nA ผนังเซลล์, B เยื่อหุ้มเซลล์, C แวคิวโอล',1],
+['จากรูป ของเสียภายในเซลล์พืชอยู่ในส่วนใด','A|B|C|D',3,'C คือแวคิวโอล เป็นที่เก็บน้ำ สารต่าง ๆ และของเสียของเซลล์พืช',1],
+['ข้อใดถูกต้องตามหลักการใช้กล้องจุลทรรศน์\nก. การดูภาพควรลืมตาทั้งสองข้าง\nข. เลนส์ใกล้ตาเป็นเลนส์นูน ทำหน้าที่รับภาพจากวัตถุ ถอดเปลี่ยนได้ตามต้องการ\nค. การหาภาพให้หมุนเลนส์ใกล้วัตถุ โดยใช้กำลังขยายต่ำสุดก่อน\nง. หมุนปุ่มปรับภาพละเอียดจนเห็นวัตถุก่อน แล้วจึงหมุนปุ่มปรับภาพหยาบให้ชัด',S,3,'ก และ ค ถูก\nข ผิด: เลนส์ที่รับภาพจากวัตถุโดยตรงคือเลนส์ใกล้วัตถุ\nง ผิด: ต้องใช้ปุ่มปรับภาพหยาบก่อน แล้วจึงปรับละเอียด\nกำลังขยายรวม = เลนส์ใกล้ตา × เลนส์ใกล้วัตถุ'],
+['ข้อใดกล่าว “ไม่ถูกต้อง” เกี่ยวกับเซลล์สัตว์','มีรูปร่างของเซลล์ได้หลายแบบ|นิวเคลียสของเซลล์มักอยู่กลางเซลล์|แวคิวโอลมีขนาดเล็ก|มีน้ำเลี้ยงเซลล์ในแวคิวโอล',4,'น้ำเลี้ยงเซลล์ (cell sap) ในแวคิวโอลขนาดใหญ่เป็นลักษณะของเซลล์พืช เซลล์สัตว์มีแวคิวโอลเล็กหรือไม่เด่นชัด\nข้อสังเกต: หนังสือเขียนว่าน้ำเลี้ยงเซลล์คือไซโทพลาซึม แต่โดยทั่วไปน้ำเลี้ยงเซลล์หมายถึงของเหลวในแวคิวโอล ไม่ใช่ไซโทพลาซึม'],
+['เซลล์ใดเปลี่ยนแปลงไปเพื่อนำข่าวสารส่งไปทั่วร่างกาย','เซลล์ผิวหนัง|เซลล์ประสาท|เซลล์กล้ามเนื้อ|เซลล์เม็ดเลือดแดง',2,'เซลล์ประสาทมีเดนไดรต์รับกระแสประสาทเข้าตัวเซลล์ และแอกซอนส่งออกไป ส่วนเซลล์กล้ามเนื้อใช้หดคลายตัว และเม็ดเลือดแดงลำเลียงออกซิเจน'],
+['การคายน้ำในลักษณะไอน้ำจะคายออกทางใด','ไฮดาโทด ปากใบ|เลนทิเซล เซลล์คุม|ปากใบ เลนทิเซล|ไฮดาโทด',3,'ไอน้ำออกทางปากใบเป็นส่วนใหญ่ และทางเลนทิเซลที่ลำต้น ส่วนไฮดาโทดปล่อยน้ำเป็นหยด'],
+['สารใดแพร่ผ่านเยื่อหุ้มเซลล์ได้','โปรตีน|น้ำ|แป้ง|เซลลูโลส',2,'น้ำเป็นโมเลกุลเล็กจึงแพร่ผ่านได้ โปรตีน แป้ง และเซลลูโลสเป็นโมเลกุลใหญ่ ผ่านโดยการแพร่ไม่ได้ (โปรตีนและสารใหญ่บางอย่างเข้าเซลล์ได้ด้วยเอนโดไซโทซิส)'],
+['สารจะแพร่ในทิศทางใด','จากบริเวณเจือจางไปเข้มข้น|จากบริเวณหนาแน่นน้อยไปมาก|จากบริเวณเข้มข้นผ่านเยื่อเลือกผ่านไปเจือจาง|จากบริเวณที่โมเลกุลของสารหนาแน่นมากไปน้อยกว่า',4,'การแพร่คือการเคลื่อนที่สุทธิจากที่มีโมเลกุลของสารนั้นหนาแน่นมากไปน้อย ไม่จำเป็นต้องผ่านเยื่อ'],
+['ออสโมมิเตอร์คืออะไร','อุปกรณ์วัดปริมาณการแพร่|อุปกรณ์วัดปริมาณการออสโมซิส|อุปกรณ์วัดแรงดันที่เกิดจากการออสโมซิส|อุปกรณ์วัดอนุภาคของสารที่แพร่',3,'ในระดับบทเรียนนี้ ออสโมมิเตอร์ใช้แสดงการเกิดออสโมซิสและวัดแรงดันออสโมติก'],
+['โมเลกุลของน้ำจะแพร่เข้าสู่เซลล์เมื่อใด','สารละลายในเซลล์มีแรงดันออสโมติกสูงกว่าภายนอก|สารละลายในเซลล์มีแรงดันออสโมติกต่ำกว่าภายนอก|ภายในและภายนอกมีแรงดันออสโมติกเท่ากัน|ภายในเซลล์มีแรงดันเต่งสูงมาก',1,'น้ำออสโมซิสจากด้านแรงดันออสโมติกต่ำ (เจือจาง) ไปด้านสูง (เข้มข้น) จึงเข้าเซลล์เมื่อในเซลล์สูงกว่า'],
+['การลำเลียงสารแบบมีตัวพาเรียกว่าอะไร\nก. simple diffusion\nข. facilitated diffusion\nค. active transport\nง. pinocytosis','ก และ ข|ค และ ง|ข และ ค|ก และ ง',3,'ข และ ค ใช้โปรตีนตัวพา\nfacilitated diffusion: ไม่ใช้พลังงาน จากเข้มข้นมากไปน้อย\nactive transport: ใช้พลังงาน จากเข้มข้นน้อยไปมาก\nsimple diffusion ไม่ใช้ตัวพา ส่วน pinocytosis คือเยื่อเว้านำของเหลวเข้าเซลล์']];
+const ok1=(i,a)=>[].concat(Q[i][2]).includes(a);
+const $=id=>document.getElementById(id),app=$('app');
+let n,A,pts,streak,best,t,timer,end;
+const fmt=(q,i)=>`${i+1}. ${q.split('|')[0]}`;
+function home(){let h=0;try{h=+localStorage.getItem('cellbest15')||0}catch(e){}
+app.innerHTML=`<div class="mid"><div class="lens">🦠</div><h1>ภารกิจพิชิตเซลล์</h1><p>เซลล์ : หน่วยของสิ่งมีชีวิต</p></div><div class="c">15 ข้อ ข้อละ 45 วินาที<br>ข้อถูกได้ 100 คะแนน บวกโบนัสความเร็ว และโบนัสตอบถูกติดกัน<br>คะแนนและเฉลยจะเปิดเมื่อทำครบทุกข้อ${h?`<br>สถิติสูงสุด ${h} คะแนน`:''}</div><button class="go" id="s">เริ่มภารกิจ</button>`;
+$('s').onclick=()=>{n=0;A=[];pts=streak=best=0;show()}}
+function show(){const q=Q[n];end=Date.now()+45000;
+app.innerHTML=`<div class="row"><span>ข้อ ${n+1} / 15</span><span id="sec"></span></div><div class="bar" id="tb"><i id="ti"></i></div><div class="c"><div class="pre">${q[0]}</div>${q[4]?fig:''}</div>`+q[1].split('|').map((o,i)=>`<button data-i="${i+1}">${i+1}. ${o}</button>`).join('');
+app.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+scrollTo(0,0);clearInterval(timer);timer=setInterval(tick,200);tick()}
+function tick(){t=Math.max(0,(end-Date.now())/1000);$('sec').textContent='⏱ '+Math.ceil(t)+' วินาที';$('ti').style.width=t/45*100+'%';$('tb').classList.toggle('low',t<=10);if(!t)pick(0)}
+function pick(a){clearInterval(timer);A.push(a);
+if(ok1(n,a)){streak++;best=Math.max(best,streak);pts+=100+Math.round(t)+Math.min(streak-1,5)*10}else streak=0;
+if(++n<15)show();else result()}
+function result(){const c=A.filter((a,i)=>ok1(i,a)).length;
+const rank=c>=13?'🏆 ยอดนักชีววิทยา':c>=10?'🔬 นักสำรวจเซลล์':c>=7?'🌱 เซลล์กำลังเติบโต':'🥚 เริ่มแบ่งเซลล์ ลองอีกรอบ';
+try{localStorage.setItem('cellbest15',Math.max(pts,+localStorage.getItem('cellbest15')||0))}catch(e){}
+app.innerHTML=`<div class="c mid"><h2>คะแนนรวมทั้งฉบับ</h2><p class="big">${c}/15</p><h2>${rank}</h2><p>คะแนนเกม ${pts}<br>ตอบถูกติดกันสูงสุด ${best} ข้อ</p></div><button class="go" id="e">ดูเฉลยละเอียด</button><button id="r">เล่นอีกครั้ง</button><div id="sol"></div>`;
+$('r').onclick=home;$('e').onclick=()=>{$('e').remove();solve()};
+if(c>=7)for(let i=0;i<30;i++){const s=document.createElement('span');s.className='f';s.textContent=['🦠','🌿','✨','🧬'][i%4];s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()+'s';document.body.append(s);setTimeout(()=>s.remove(),4500)}}
+function solve(){$('sol').innerHTML=Q.map((q,i)=>{const o=q[1].split('|'),ok=ok1(i,A[i]);
+return`<div class="c"><h3 class="${ok?'ok':'no'}">${ok?'✓ ถูก':'✗ ยังไม่ถูก'}</h3><div class="pre">${fmt(q[0],i)}</div>${q[4]?fig:''}<p>คุณตอบ: ${A[i]?A[i]+'. '+o[A[i]-1]:'หมดเวลา'}<br><b class="ok">เฉลย: ${[].concat(q[2]).map(k=>k+'. '+o[k-1]).join(' หรือ ')}</b></p><div class="pre">${q[3]}</div></div>`}).join('')}
+home();
+</script></body></html>
